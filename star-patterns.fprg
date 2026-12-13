@@ -4,10 +4,10 @@
         <attribute name="name" value="star-patterns"/>
         <attribute name="authors" value="Isomiddinova-Mexrang"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-13 11:38:52 "/>
+        <attribute name="saved" value="2026-12-13 12:14:17 "/>
         <attribute name="created" value="SXNvbWlkZGlub3ZhLU1leHJhbmc7UEMtMDg7MjAyNi0xMi0xMTsiMDM6Mjg6NTEgIjszNTA2"/>
         <attribute name="edited" value="SXNvbWlkZGlub3ZhLU1leHJhbmc7UEMtMDg7MjAyNi0xMi0xMTsiMDQ6MDY6MzEgIjsxOzM2MDk="/>
-        <attribute name="edited" value="ZnJlZS1lZjYzZDk1OTtQQy0wODsyMDI2LTEyLTEzOyIxMTozODo1MiAiOzI7MjYzNQ=="/>
+        <attribute name="edited" value="ZnJlZS1lZjYzZDk1OTtQQy0wODsyMDI2LTEyLTEzOyIxMjoxNDoxNyAiOzM7MjYzMg=="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
@@ -50,7 +50,47 @@
                                 <output expression="line" newline="True"/>
                             </for>
                         </then>
-                        <else/>
+                        <else>
+                            <if expression="shape == 3">
+                                <then>
+                                    <for variable="i" start="1" end="n" direction="inc" step="1">
+                                        <assign variable="line" expression="&quot;&quot;"/>
+                                        <for variable="j" start="1" end="n - i" direction="inc" step="1">
+                                            <assign variable="line" expression="line &amp; &quot; &quot;"/>
+                                        </for>
+                                        <for variable="j" start="1" end="2 * i - 1" direction="inc" step="1">
+                                            <assign variable="line" expression="line &amp; &quot;*&quot;"/>
+                                        </for>
+                                        <output expression="line" newline="True"/>
+                                    </for>
+                                </then>
+                                <else>
+                                    <if expression="shape == 4">
+                                        <then>
+                                            <for variable="i" start="1" end="n" direction="inc" step="1">
+                                                <assign variable="line" expression="&quot;&quot;"/>
+                                                <if expression="i == 1 or i == n">
+                                                    <then>
+                                                        <for variable="j" start="1" end="n" direction="inc" step="1">
+                                                            <assign variable="line" expression="line &amp; &quot;*&quot;"/>
+                                                        </for>
+                                                    </then>
+                                                    <else>
+                                                        <assign variable="line" expression="line &amp; &quot;*&quot;"/>
+                                                        <for variable="j" start="1" end="n-2" direction="inc" step="1">
+                                                            <assign variable="line" expression="line &amp; &quot; &quot;"/>
+                                                        </for>
+                                                        <assign variable="line" expression="line &amp; &quot;*&quot;"/>
+                                                    </else>
+                                                </if>
+                                                <output expression="line" newline="True"/>
+                                            </for>
+                                        </then>
+                                        <else/>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
                     </if>
                 </else>
             </if>
